@@ -31,10 +31,10 @@ Adafruit_PWMServoDriver pwm = Adafruit_PWMServoDriver();
 // want these to be as small/large as possible without hitting the hard stop
 // for max range. You'll have to tweak them as necessary to match the servos you
 // have!
-#define SERVOMIN  150 // This is the 'minimum' pulse length count (out of 4096)
-#define SERVOMAX  600 // This is the 'maximum' pulse length count (out of 4096)
-#define USMIN  600 // This is the rounded 'minimum' microsecond length based on the minimum pulse of 150
-#define USMAX  2400 // This is the rounded 'maximum' microsecond length based on the maximum pulse of 600
+#define SERVOMIN  123 // This is the 'minimum' pulse length count (out of 4096): USMIN * SERVO_FREQ * 4096 / 1000000
+#define SERVOMAX  492 // This is the 'maximum' pulse length count (out of 4096): USMAX * SERVO_FREQ * 4096 / 1000000
+#define USMIN  600 // This is the 'minimum' pulse length in microseconds, the same pulse as SERVOMIN
+#define USMAX  2400 // This is the 'maximum' pulse length in microseconds, the same pulse as SERVOMAX
 #define SERVO_FREQ 50 // Analog servos run at ~50 Hz updates
 
 // our servo # counter
@@ -73,7 +73,7 @@ void setServoPulse(uint8_t n, double pulse) {
   double pulselength;
   
   pulselength = 1000000;   // 1,000,000 us per second
-  pulselength /= SERVO_FREQ;   // Analog servos run at ~60 Hz updates
+  pulselength /= SERVO_FREQ;   // Analog servos run at ~50 Hz updates
   Serial.print(pulselength); Serial.println(" us per period"); 
   pulselength /= 4096;  // 12 bits of resolution
   Serial.print(pulselength); Serial.println(" us per bit"); 
